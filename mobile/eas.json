@@ -1,20 +1,10 @@
 {
-  "cli": {
-    "version": ">= 16.0.0",
-    "appVersionSource": "local"
-  },
   "build": {
-    "preview": {
-      "distribution": "internal",
-      "channel": "preview",
-      "android": {
-        "buildType": "apk"
-      }
-    },
     "production": {
-      "channel": "production",
-      "autoIncrement": true,
-      "distribution": "store"
+      "node": "22.11.0"
+    },
+    "preview": {
+      "node": "22.11.0"
     }
   }
 }
