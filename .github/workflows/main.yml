@@ -12,7 +12,8 @@ jobs:
       - name: Move project files and clean up
         run: |
           shopt -s dotglob
-          mv STAYTRIP_7.0.2*/* .
+          rm -rf STAYTRIP_7.0.2*/.github
+          cp -rf STAYTRIP_7.0.2*/* .
           rm -rf STAYTRIP_7.0.2* __MACOSX github
       - name: Commit changes
         run: |
