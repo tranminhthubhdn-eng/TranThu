@@ -9,12 +9,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip file and push
+      - name: Move files to root
         run: |
-          unzip -o *.zip
-          rm -f *.zip
+          rsync -a --ignore-existing STAYTRIP_7.0.28_*/ .
+          rm -rf STAYTRIP_7.0.28_* __MACOSX github
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add .
-          git commit -m "Unzip project files"
+          git commit -m "Move project files to root"
           git push
