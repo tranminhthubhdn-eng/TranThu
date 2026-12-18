@@ -1,0 +1,76 @@
+name: StayTrip controlled release build
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to build
+        required: true
+        type: choice
+        options: [android, ios, all]
+      channel:
+        description: Build channel
+        required: true
+        type: choice
+        options: [preview, production]
+permissions:
+  contents: read
+jobs:
+  approval:
+    if: inputs.channel == 'production'
+    runs-on: ubuntu-latest
+    environment: release-approval
+    steps:
+      - run: echo "Production build approved by configured GitHub environment reviewers."
+  build:
+    needs: [approval]
+    if: always() && (needs.approval.result == 'success' || (inputs.channel == 'preview' && needs.approval.result == 'skipped'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Require configured production API origin
+        if: inputs.channel == 'production'
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_BASE_URL: ${{ secrets.EXPO_PUBLIC_API_BASE_URL }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+        run: node -e "const u=new URL(process.env.EXPO_PUBLIC_API_BASE_URL||''); if(u.protocol!=='https:'||u.origin!==process.env.EXPO_PUBLIC_API_BASE_URL||u.hostname.includes('example')) throw Error('Set a real HTTPS EXPO_PUBLIC_API_BASE_URL GitHub secret'); if(!process.env.EAS_PROJECT_ID) throw Error('Set EAS_PROJECT_ID GitHub secret')"
+      - name: Build Android preview
+        if: inputs.platform == 'android' && inputs.channel == 'preview'
+        working-directory: mobile
+        run: eas build --platform android --profile preview --non-interactive
+      - name: Build iOS preview
+        if: inputs.platform == 'ios' && inputs.channel == 'preview'
+        working-directory: mobile
+        run: eas build --platform ios --profile preview --non-interactive
+      - name: Build all preview platforms
+        if: inputs.platform == 'all' && inputs.channel == 'preview'
+        working-directory: mobile
+        run: eas build --platform all --profile preview --non-interactive
+      - name: Build Android production (no store submission)
+        if: inputs.platform == 'android' && inputs.channel == 'production'
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_BASE_URL: ${{ secrets.EXPO_PUBLIC_API_BASE_URL }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+        run: eas build --platform android --profile production --non-interactive
+      - name: Build iOS production (no store submission)
+        if: inputs.platform == 'ios' && inputs.channel == 'production'
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_BASE_URL: ${{ secrets.EXPO_PUBLIC_API_BASE_URL }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+        run: eas build --platform ios --profile production --non-interactive
+      - name: Build all production platforms (no store submission)
+        if: inputs.platform == 'all' && inputs.channel == 'production'
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_BASE_URL: ${{ secrets.EXPO_PUBLIC_API_BASE_URL }}
+          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
+        run: eas build --platform all --profile production --non-interactive

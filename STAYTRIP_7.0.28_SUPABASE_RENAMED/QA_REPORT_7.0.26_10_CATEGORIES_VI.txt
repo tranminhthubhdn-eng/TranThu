@@ -1,0 +1,44 @@
+LƯU Ý: BÁO CÁO NÀY ĐÃ CŨ VÀ BỊ THAY THẾ BỞI QA_REPORT_7.0.26_CATEGORY_RESTORE_VI.txt (13/12/2026). Danh mục trong báo cáo cũ không còn là danh mục hiện hành.
+
+GLOBAL HOME 7.0.26 — BÁO CÁO KIỂM TRA BỔ SUNG
+Hoàn thiện nhãn 10 danh mục trên Web, iOS và Android
+Ngày: 08/12/2026
+Nền tảng gốc: GLOBAL HOME 7.0.26
+
+1. PHẠM VI THAY ĐỔI
+- Hoàn thiện bản dịch cho đúng 10 danh mục đã được chốt.
+- Bổ sung 26 bộ nhãn danh mục tương ứng với 26 ngôn ngữ đang có trong ứng dụng: 260 nhãn.
+- Dùng chung một hàm phân giải nhãn trong public/categories.js cho Web và ứng dụng React Native dùng chung cho iOS/Android.
+- Sửa nhãn Homestay bị sai chính tả trong cấu hình danh mục.
+- Giữ nguyên mã định danh danh mục, bộ lọc, nhóm loại tin cũ và khả năng tìm thấy tin cũ.
+- Không thêm Ký túc xá; không tạo danh mục Khu du lịch/Nơi nghỉ dưỡng riêng.
+
+2. BA NỀN TẢNG
+- Web: public/app.js gọi categoryLabel từ public/categories.js.
+- iOS: mobile/App.js gọi cùng categoryLabel.
+- Android: dùng chung mã nguồn mobile/App.js và cùng categoryLabel.
+- Không tạo ba bộ dịch riêng, tránh tình trạng nhãn hiển thị khác nhau giữa các nền tảng.
+
+3. NGÔN NGỮ
+- 26/26 mã ngôn ngữ trong LANGUAGE_OPTIONS có đủ 10 nhãn danh mục.
+- Tổng số nhãn được kiểm tra: 260.
+- Các nhãn danh mục được đặt riêng trong CATEGORY_LABELS ở public/categories.js.
+- public/i18n.js không bị chỉnh sửa; các nội dung giao diện khác và cấu trúc ngôn ngữ được giữ nguyên.
+- Năm ngôn ngữ vốn dùng cơ chế dự phòng tiếng Anh cho phần giao diện vẫn có nhãn danh mục bản địa hóa riêng.
+
+4. KIỂM THỬ
+- Toàn bộ npm test: 141 bài kiểm tra; 137 PASS; 0 FAIL; 4 SKIP.
+- Kiểm thử danh mục, ánh xạ nhãn 26 ngôn ngữ và kiểm tra dùng chung Web/iOS/Android: PASS.
+- Kiểm thử bộ lọc API và tương thích loại tin cũ: PASS.
+- Kiểm thử bộ dịch Web/Mobile và các luồng hiện có: PASS.
+- Bốn kiểm thử bị bỏ qua do môi trường không cài thư viện Sharp thật để kiểm tra pipeline ảnh.
+- Đã chạy Node.js v22.16.0.
+
+5. GIỚI HẠN CẦN NÓI RÕ
+- Đây là kiểm thử mã nguồn và tự động, không phải kiểm thử trực tiếp trên thiết bị iPhone/Android.
+- Chưa tạo IPA/AAB, chưa chạy EAS Build/Expo Doctor trong môi trường này.
+- Chưa thực hiện kiểm thử tải production, pentest độc lập hoặc rà soát pháp lý theo từng quốc gia.
+- Bốn kiểm thử xử lý ảnh vẫn cần chạy lại trong môi trường có Sharp.
+
+6. KẾT LUẬN
+Đã hoàn thiện nhãn của cả 10 danh mục trên lớp dùng chung cho Web, iOS và Android, với đủ 26 ngôn ngữ. Phiên bản vẫn giữ số 7.0.26. Không thay đổi public/i18n.js và không chủ động sửa các chức năng ngoài phạm vi danh mục. Bản mã nguồn đã vượt qua 137 kiểm thử tự động, không có kiểm thử thất bại; 4 kiểm thử ảnh được ghi nhận là bỏ qua do thiếu Sharp. Đây chưa phải chứng nhận sẵn sàng phát hành production.

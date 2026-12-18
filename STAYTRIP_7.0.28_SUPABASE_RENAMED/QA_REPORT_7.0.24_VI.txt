@@ -1,0 +1,31 @@
+GLOBAL HOME 7.0.24 — BÁO CÁO KIỂM TRA GIAI ĐOẠN 1
+Ngày kiểm tra: 06-12-2026
+
+1. PHẠM VI
+- Bảo trì mã nguồn hiện có; không thêm tính năng mới, không chủ động thay đổi giao diện hoặc luồng nghiệp vụ.
+- Bản 7.0.22 gốc được giữ nguyên trong tệp sao lưu riêng.
+- Không thêm dịch vụ bên ngoài hoặc chi phí máy chủ.
+
+2. THAY ĐỔI 7.0.24
+- Đồng bộ phiên bản 7.0.24 ở package gốc, lockfile gốc, cấu hình Expo, phản hồi health backend và các kiểm thử đang ghim phiên bản.
+- Làm rõ EMAIL_WEBHOOK_URL/EMAIL_WEBHOOK_SECRET là cấu hình cần có trong production để gửi email đăng ký/xác minh; để trống chỉ phù hợp môi trường phát triển cục bộ.
+- Bổ sung hướng dẫn TRUST_PROXY cho triển khai sau reverse proxy đáng tin cậy.
+- Bổ sung ví dụ Docker chỉ bind loopback cho kiểm tra cục bộ; không mô tả đây là triển khai production.
+- Sửa README để phản ánh đúng trạng thái kiểm thử, không giữ tuyên bố 133/133 không còn phù hợp.
+
+3. KẾT QUẢ KIỂM TRA
+- Audit ngôn ngữ: ĐẠT — 26 locale được phép chọn; 26/26 đầy đủ; 0 English fallback; 0 thiếu key; 0 sai kiểu; 0 sai placeholder.
+- Kiểm tra cú pháp JavaScript bằng node --check: ĐẠT — toàn bộ tệp .js ngoài node_modules không báo lỗi cú pháp.
+- Bộ kiểm thử trọng tâm: ĐẠT — 17/17 kiểm thử qua (release consistency, mobile config, localization integration, deep i18n audit).
+- Configuration audit: CHƯA ĐẠT HOÀN TOÀN — chỉ còn 1 mục lỗi: thiếu mobile/package-lock.json. Các mục kiểm tra cấu hình còn lại đạt.
+- Full test suite ở lần chạy gần nhất: 82 test; 58 passed; 24 không khởi chạy do cài đặt sharp không hoàn chỉnh (thiếu sharp/index.js). Lần npm ci thử lại bị timeout khi truy cập registry. 24 trường hợp này là lỗi khởi chạy do dependency, không được kết luận là lỗi logic của ứng dụng.
+
+4. CÁC GIỚI HẠN CÒN LẠI
+- Không tạo giả mobile/package-lock.json. Cần môi trường có quyền truy cập npm registry để cài dependency và sinh lockfile đúng.
+- Chưa xác nhận full test suite đạt 100%.
+- Chưa build iOS/Android, chưa chạy Expo Go trên thiết bị thật, chưa triển khai production.
+- Chưa xác minh tích hợp live email/translation/payment/eKYC/AI provider.
+- Chưa thực hiện pentest, rà soát bởi người bản ngữ hoặc thẩm định pháp lý theo từng quốc gia.
+
+5. KẾT LUẬN
+Bản 7.0.24 đã hoàn tất các sửa đổi bảo trì trong phạm vi nguồn có thể kiểm tra ngoại tuyến. Đây là bản mã nguồn Stage 1 để tiếp tục kiểm thử, KHÔNG phải xác nhận sẵn sàng production. Cần xử lý mobile lockfile và chạy lại toàn bộ test trong môi trường cài dependency đầy đủ trước khi phát hành.

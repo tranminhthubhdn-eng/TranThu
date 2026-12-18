@@ -1,0 +1,25 @@
+{
+  "name": "staytrip-server",
+  "version": "7.0.28",
+  "private": true,
+  "type": "module",
+  "description": "StayTrip accommodation, travel and local services marketplace",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --test",
+    "backup": "node scripts/backup-db.js",
+    "config:audit": "node scripts/config-audit.js",
+    "restore:drill": "node scripts/restore-drill.js",
+    "test:load": "node scripts/load-probe.js",
+    "test:image-load": "node scripts/image-benchmark.js",
+    "monitor": "node scripts/health-monitor.js",
+    "i18n:audit": "node scripts/localization-audit.js"
+  },
+  "dependencies": {
+    "sharp": "0.34.1"
+  }
+}

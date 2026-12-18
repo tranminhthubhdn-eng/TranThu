@@ -1,0 +1,33 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO KIỂM TRA TIẾP NỐI
+Ngày: 06/12/2026
+Nền tảng: GLOBAL HOME 7.0.25
+
+1. THAY ĐỔI MÃ NGUỒN
+- Chuyển tải thư viện sharp sang lazy import: chỉ nạp native image module khi thực sự xử lý ảnh.
+- Giữ nguyên kiểm tra kích thước đầu vào và MIME trước khi nạp sharp, giúp từ chối file sai/ quá lớn ngay cả khi môi trường chưa cài sharp.
+- Giữ nguyên pipeline xử lý ảnh thật: decode, kiểm tra MIME theo nội dung, giới hạn pixel/kích thước, xoay theo EXIF, resize, mã hóa WebP và loại metadata.
+- Cập nhật test để các kiểm thử không liên quan ảnh vẫn chạy được khi môi trường không có sharp; các kiểm thử cần sharp được đánh dấu skipped rõ ràng, không giả lập thư viện.
+- Đồng bộ phiên bản 7.0.26 trong backend, package metadata, Expo metadata và các kiểm thử ghim phiên bản.
+- Không thay đổi giao diện hay chức năng sản phẩm.
+
+2. KẾT QUẢ TỰ ĐỘNG
+- JavaScript syntax check: PASS.
+- Localization audit: 26/26 ngôn ngữ hoàn chỉnh; không có English fallback, missing keys, type mismatch hoặc placeholder mismatch.
+- npm test: 135 tests; 131 passed, 0 failed, 4 skipped.
+- 4 skipped là các kiểm thử cần thư viện sharp thật: WebP re-encoding/metadata, MIME mismatch/corrupt/animated images, EXIF orientation, per-side dimension limit.
+- HTTP smoke test: chạy thành công; phần tích hợp tải ảnh hợp lệ được bỏ qua có thông báo vì sharp không có trong môi trường. Kiểm tra API không cần ảnh vẫn chạy.
+- Backup và restore drill: PASS trên database thử nghiệm tạm; integrity_check=ok; không có foreign-key violations.
+- Root package-lock: đồng bộ với package.json.
+
+3. ĐIỂM CHƯA ĐẠT
+- npm run config:audit: 10/11. Mục duy nhất còn thiếu là mobile/package-lock.json.
+- Không thể tạo mobile lockfile offline vì Expo metadata không có trong npm cache (ENOTCACHED); truy cập npm registry trước đó bị lỗi DNS EAI_AGAIN. Không tạo lockfile giả.
+- Thư viện sharp thật chưa được cài trong môi trường này. Vì vậy 4 kiểm thử ảnh thực tế còn skipped; không được xem là đã xác minh pipeline ảnh.
+- Chưa chạy Expo Doctor, chưa tạo IPA iOS hoặc APK/AAB Android, chưa kiểm thử iPhone/Android thật.
+- Chưa triển khai HTTPS production, chưa xác minh dịch vụ dịch thuật/AI/thanh toán/eKYC/email/push bằng tài khoản nhà cung cấp thật.
+- Chưa có kiểm thử xâm nhập độc lập, rà soát pháp lý theo quốc gia hoặc hiệu đính bởi người bản ngữ.
+
+4. KẾT LUẬN
+7.0.26 là bản bảo trì mã nguồn và cải thiện khả năng chạy kiểm thử khi thiếu native image dependency. Kết quả 131/135 là kết quả kiểm thử tự động trong môi trường hiện tại; 4 kiểm thử ảnh được skip có chủ đích. Bản này CHƯA được chứng nhận production-ready và CHƯA đủ điều kiện phát hành chính thức.
+
+Không đưa .env thật, secrets, database người dùng, node_modules hoặc build artifacts vào gói nguồn.

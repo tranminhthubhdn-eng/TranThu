@@ -1,0 +1,1 @@
+Đưa TOÀN BỘ 4 tệp HTML (index.html, privacy.html, terms.html, delete-account.html) lên thư mục gốc repo GitHub Pages. Thay email placeholder trước khi công khai. Xem SUPABASE_SETUP_VI.md để biết hướng dẫn đầy đủ.

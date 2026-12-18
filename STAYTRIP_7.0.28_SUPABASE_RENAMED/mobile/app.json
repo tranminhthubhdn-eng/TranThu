@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "StayTrip",
+    "slug": "staytrip",
+    "version": "7.0.28",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "staytrip",
+    "ios": {
+      "bundleIdentifier": "com.staytrip.app",
+      "supportsTablet": true,
+      "buildNumber": "15",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "StayTrip uses your location only when you ask to find nearby places or place a listing on the map."
+      },
+      "icon": "./assets/icon.png"
+    },
+    "android": {
+      "package": "com.staytrip.app",
+      "edgeToEdgeEnabled": true,
+      "versionCode": 15,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#071527"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cho phép StayTrip chọn ảnh từ thư viện ảnh của bạn."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow StayTrip to use your location when you request nearby places or choose a listing location."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "extra": {
+      "apiBaseUrl": "https://YOUR-STAYTRIP-API-DOMAIN.example",
+      "eas": {
+        "projectId": "c3f4c24c-507c-42f2-844e-e2c919212355"
+      },
+      "privacyPolicyUrl": "https://tranminhthubhdn-eng.github.io/staytrip/privacy.html",
+      "termsOfUseUrl": "https://tranminhthubhdn-eng.github.io/staytrip/terms.html",
+      "accountDeletionUrl": "https://tranminhthubhdn-eng.github.io/staytrip/delete-account.html"
+    },
+    "owner": "tranthus-team",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#071527"
+    }
+  }
+}

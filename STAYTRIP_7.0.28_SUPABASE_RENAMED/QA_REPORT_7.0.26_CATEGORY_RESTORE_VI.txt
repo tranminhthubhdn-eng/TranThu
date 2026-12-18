@@ -1,0 +1,50 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO KHÔI PHỤC 10 DANH MỤC
+Ngày: 13/12/2026
+Phiên bản: Giữ nguyên 7.0.26
+
+1. DANH MỤC ĐƯỢC KHÔI PHỤC THEO XÁC NHẬN MỚI NHẤT
+1) Nhà trọ
+2) Căn hộ - nhà ở
+3) Khách sạn
+4) Nhà hàng
+5) Văn phòng - mặt bằng
+6) Resort & Villa
+7) Homestay
+8) Vé tàu - vé máy bay
+9) Công ty du lịch
+10) Tour - du thuyền
+
+2. ĐỒNG BỘ MÃ NGUỒN
+- Cập nhật nguồn danh mục dùng chung public/categories.js.
+- Web (public/app.js) và ứng dụng React Native (mobile/App.js, dùng chung cho iOS/Android) lấy thứ tự và nhãn từ cùng một nguồn.
+- Bộ lọc API và kiểm tra loại tin dùng LISTING_TYPE_VALUES / listingTypesForCategory từ cùng nguồn.
+- Không thay đổi public/i18n.js; giữ nguyên 26 ngôn ngữ đang có.
+- Bổ sung/đổi mới 10 bộ nhãn danh mục cho 26 ngôn ngữ (260 nhãn), theo đúng thứ tự danh mục.
+- Đưa đủ 10 ảnh Cat_01 đến Cat_10 vào public/category-assets và gắn đường dẫn ảnh tương ứng trong từng danh mục; máy chủ trả đúng MIME image/png.
+- Giữ phiên bản 7.0.26; không tạo 7.0.27.
+
+3. TƯƠNG THÍCH TIN ĐĂNG CŨ
+- apartment, serviced_apartment và house được nhóm vào Căn hộ - nhà ở.
+- hostel được nhóm vào Khách sạn.
+- commercial_space được nhóm vào Văn phòng - mặt bằng.
+- resort và villa được nhóm vào Resort & Villa.
+- Các loại mới được chấp nhận: property_home, office_space, transport_ticket, travel_company, tour_cruise; nhóm vé hỗ trợ train_ticket, flight_ticket, ferry_ticket; nhóm tour hỗ trợ tour, cruise.
+- land vẫn được chấp nhận như loại tin lưu trữ cũ và vẫn có nhãn để đọc tin; không xuất hiện như danh mục mới và không bị gán sai vào một trong 10 danh mục hiện tại.
+
+4. KIỂM THỬ
+- Kiểm thử danh mục riêng: 6/6 PASS.
+- Toàn bộ npm test: 143 kiểm thử; 139 PASS, 0 FAIL, 4 SKIP.
+- 4 SKIP thuộc các kiểm thử xử lý ảnh cần thư viện Sharp thật; môi trường hiện tại chưa có Sharp.
+- Kiểm tra 26 mã ngôn ngữ: mỗi ngôn ngữ có đủ 10 nhãn không rỗng; 260/260 nhãn được kiểm tra cấu trúc và ánh xạ.
+- Kiểm tra dùng chung bộ phân giải danh mục Web/iOS/Android: PASS.
+- Kiểm tra đủ 10 ảnh danh mục được phục vụ qua URL công khai: PASS.
+- Kiểm tra API lọc tin cũ apartment/resort/villa qua danh mục mới: PASS.
+
+5. GIỚI HẠN
+- Đây là kiểm thử mã nguồn tự động, không phải kiểm thử trực tiếp trên iPhone hoặc Android.
+- Chưa tạo IPA/AAB, chưa chạy EAS Build/Expo Doctor, chưa pentest hoặc kiểm thử tải production.
+- Độ đầy đủ cấu trúc của 260 nhãn đã được kiểm tra; chưa có hiệu đính độc lập bởi người bản ngữ cho toàn bộ 26 ngôn ngữ.
+- Bốn kiểm thử ảnh cần được chạy lại trong môi trường có Sharp.
+
+KẾT LUẬN
+Đã khôi phục danh mục 7.0.26 theo đúng 10 mục người dùng xác nhận, giữ nguyên 26 ngôn ngữ và giữ tương thích các loại tin cũ có thể ánh xạ hợp lý. Kết quả tự động: 139 PASS, 0 FAIL, 4 SKIP. Không xem đây là chứng nhận sẵn sàng phát hành production.

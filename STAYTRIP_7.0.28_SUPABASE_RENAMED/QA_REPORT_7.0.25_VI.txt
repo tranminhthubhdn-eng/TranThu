@@ -1,0 +1,45 @@
+GLOBAL HOME 7.0.25 — BÁO CÁO BẢO TRÌ CHUYÊN SÂU
+Ngày kiểm tra: 06-12-2026
+Phạm vi: Bảo trì mã nguồn hiện có; không chủ động thêm tính năng sản phẩm, không đổi giao diện/luồng sử dụng. Bản sao lưu 7.0.22 không bị sửa.
+
+1. THAY ĐỔI TRONG 7.0.25
+- Giới hạn API gợi ý bất động sản công khai: 30 yêu cầu/IP/phút.
+  Guard được đặt trước truy vấn cơ sở dữ liệu và trước khi gọi nhà cung cấp AI bên ngoài (nếu đã cấu hình).
+- Giới hạn API đọc đánh giá người dùng công khai: 120 yêu cầu/IP/phút.
+- Thêm test hồi quy kiểm tra hai giới hạn trên và thứ tự thực thi.
+- Đồng bộ phiên bản 7.0.25 trong package.json, package-lock.json, mobile/package.json, mobile/app.json, health endpoint và các test có ghim phiên bản.
+- Cập nhật README và báo cáo này.
+
+2. KẾT QUẢ KIỂM TRA
+- JavaScript syntax: đạt; tất cả tệp .js trong source (loại trừ node_modules) đã chạy node --check.
+- Localization audit: đạt; 26 ngôn ngữ có thể chọn, 26 ngôn ngữ đầy đủ, không có English fallback, missing key, type mismatch hoặc placeholder mismatch.
+- Bộ test không cần import backend/sharp: 60/60 đạt.
+- Test hồi quy mới cho public recommendation/public reviews: 2/2 đạt (đã nằm trong 60 test).
+- Full npm test: 84 test; 60 đạt, 24 không khởi chạy do package sharp không có trong môi trường (ERR_MODULE_NOT_FOUND). Đây là lỗi thiếu dependency của môi trường, không được coi là 24 lỗi logic đã xác nhận.
+- config:audit: 10/11 đạt; mục duy nhất chưa đạt là thiếu mobile/package-lock.json.
+- Không tạo giả mobile lockfile. Cần cài dependency đúng từ npm registry khi có kết nối.
+
+3. NHỮNG VIỆC CHƯA ĐƯỢC XÁC NHẬN
+- Chưa chạy được nhóm test backend phụ thuộc sharp do thiếu dependency.
+- Chưa build iOS/Android, chưa thử trên iPhone/Android vật lý.
+- Chưa kiểm thử end-to-end với cổng thanh toán, email, dịch thuật, eKYC, push và AI provider thật.
+- Chưa pentest độc lập, chưa rà soát pháp lý theo từng quốc gia, chưa native-speaker proofread.
+- Rate limit hiện là bộ nhớ theo từng tiến trình; triển khai nhiều instance cần shared store. Đây là giới hạn kiến trúc đã biết, chưa tự thêm dịch vụ ngoài.
+
+4. CÁC HẠNG MỤC CẦN TIẾP TỤC
+Ưu tiên 1:
+- Khôi phục cài đặt sharp 0.34.1 và chạy lại toàn bộ 84 test.
+- Tạo mobile/package-lock.json bằng npm install trong thư mục mobile với registry truy cập được; kiểm tra npm ci.
+Ưu tiên 2:
+- Kiểm thử runtime API với nhiều IP, proxy tin cậy và nhiều instance.
+- Kiểm tra quyền truy cập dữ liệu cá nhân, luồng thanh toán/webhook, eKYC và quyền sở hữu tin đăng.
+- Build native và thử thiết bị thật.
+Ưu tiên 3:
+- Pentest và rà soát pháp lý ở thị trường dự kiến phát hành.
+
+5. KẾT LUẬN
+7.0.25 là bản bảo trì mã nguồn với hai giới hạn truy cập công khai mới và các test hồi quy. Không tuyên bố production-ready. Không đưa secrets, .env thật, database người dùng hoặc node_modules vào gói phát hành.
+
+6. GHI CHÚ RÀ SOÁT QUYỀN RIÊNG TƯ
+- API tin đăng hiện trả ownerUserId cho client. Client đang sử dụng trường này trong một số luồng hồ sơ/đánh giá và nhận diện chủ tin. Chưa tự xóa trường này để tránh làm hỏng chức năng; cần quyết định thiết kế riêng xem có thay bằng public profile identifier ít liên kết trực tiếp hơn hay không.
+- Không có cơ sở để kết luận đây là lỗ hổng xác thực chỉ từ việc ID được công khai; đây là điểm cần đánh giá theo nguyên tắc tối thiểu hóa dữ liệu và mô hình đe dọa.

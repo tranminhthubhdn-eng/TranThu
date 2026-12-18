@@ -1,0 +1,31 @@
+{
+  "name": "staytrip",
+  "version": "7.0.28",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "build:preview": "eas build --profile preview --non-interactive",
+    "build:ios": "eas build --platform ios --profile production --non-interactive",
+    "build:android": "eas build --platform android --profile production --non-interactive",
+    "doctor": "npx expo-doctor",
+    "export:web": "expo export --platform web",
+    "check:config": "npx expo config --type public"
+  },
+  "dependencies": {
+    "expo": "~54.0.0",
+    "expo-secure-store": "~15.0.7",
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "expo-constants": "~18.0.10",
+    "expo-image-picker": "~17.0.8",
+    "react-native-webview": "13.15.0",
+    "expo-location": "~19.0.7",
+    "expo-notifications": "~0.32.17",
+    "@supabase/supabase-js": "^2.89.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "react-native-url-polyfill": "^2.0.0"
+  }
+}

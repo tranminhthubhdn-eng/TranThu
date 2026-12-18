@@ -1,0 +1,19 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO KIỂM TRA VÀ ĐÓNG GÓI
+Cơ sở: GLOBAL_HOME_7.0.26_I18N_REPAIR_SOURCE(1).zip (184 mục trong ZIP đầu vào).
+
+ĐÃ XÁC NHẬN
+- public/app.css trùng byte-for-byte với public/app.css trong gói GLOBAL_HOME_7.0.26_MOBILE_FIXED.zip hiện có (21.826 byte; SHA-256: 5d7faebac2a134bf0326e59f608119b12f1012ed68f6999ab5360e9d87517bdd). Vì vậy giữ nguyên CSS đã được sửa, không ghi đè hoặc tạo thay đổi không cần thiết.
+- public/categories.js dùng đúng /category-assets/Cat_01.png ... Cat_10.png; không còn tham chiếu .png.png.
+- Có đủ 10 ảnh Cat_01.png ... Cat_10.png trong public/category-assets/; không phát hiện bản PNG trùng ở thư mục khác của dự án.
+- server.js đã tạo thư mục uploads bằng mkdirSync(uploadDir, { recursive: true, ... }).
+- Đã loại bỏ __MACOSX/ và các tệp AppleDouble ._* khỏi ZIP đầu ra.
+- Đã tạo lại MANIFEST_SHA256.txt và SHA256SUMS.txt cho nội dung dự án sau khi làm sạch.
+
+KIỂM THỬ
+- node scripts/localization-audit.js: 26 ngôn ngữ được chọn, 26 ngôn ngữ fully localized, 0 fallback tiếng Anh, 0 khóa thiếu.
+- npm test: 144 tests; 140 pass, 0 fail, 4 skipped.
+- HTTP smoke test: GET và HEAD cho cả 10 ảnh /category-assets/Cat_01.png ... Cat_10.png đều trả HTTP 200; GET có Content-Type image/png.
+- Ghi chú: kiểm thử upload có thông báo bỏ qua phần tích hợp ảnh vì dependency sharp thực chưa được cài trong môi trường kiểm thử.
+
+GIỚI HẠN
+- Không thực hiện xác nhận bằng ảnh chụp trình duyệt thực tế trong báo cáo này. CSS được đối chiếu với gói MOBILE_FIXED, còn bố cục hiển thị thực tế trên từng thiết bị cần chạy ứng dụng trong trình duyệt/thiết bị.

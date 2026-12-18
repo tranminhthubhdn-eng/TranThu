@@ -1,0 +1,36 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO SỬA NHÃN “NHÀ TRỌ” VÀ KIỂM TRA CHUYÊN SÂU
+Ngày: 13/12/2026
+Phiên bản ứng dụng: 7.0.26 (giữ nguyên)
+
+1. SỬA THEO YÊU CẦU
+- Đã đổi nhãn tiếng Việt danh mục đầu tiên từ “Phòng trọ” thành “Nhà trọ”.
+- Cập nhật cả metadata danh mục và nhãn tiếng Việt trong CATEGORY_LABELS để giao diện Web/iOS/Android không hiển thị lệch nhau.
+- Cập nhật kiểm thử hồi quy để bắt buộc nhãn chính xác là “Nhà trọ”.
+- Đã rà soát mã nguồn: không còn chuỗi “Phòng trọ” trong dự án.
+- Không đổi mã định danh kỹ thuật “room”, nhằm tránh làm hỏng tin đăng cũ, bộ lọc, API và dữ liệu đã lưu.
+
+2. KIỂM TRA DANH MỤC
+- 10 danh mục giữ nguyên đúng thứ tự đã xác nhận.
+- 26 ngôn ngữ, mỗi ngôn ngữ đủ 10 nhãn; không tăng số ngôn ngữ.
+- Web và ứng dụng React Native (dùng chung cho iOS/Android) dùng cùng bộ phân giải nhãn.
+- Kiểm thử 10 ảnh và endpoint lọc danh mục/tin cũ nằm trong nhóm kiểm thử danh mục.
+- Kiểm thử riêng danh mục: 6 PASS, 0 FAIL, 0 SKIP.
+
+3. KIỂM THỬ TOÀN BỘ
+- npm test: 143 tests, 139 PASS, 0 FAIL, 4 SKIP.
+- 4 SKIP liên quan kiểm thử xử lý ảnh cần thư viện Sharp thật; Sharp không có trong môi trường kiểm thử hiện tại.
+- npm run i18n:audit: PASS. 26 ngôn ngữ được đánh dấu fully localized; 0 fallback; 0 missing keys; 0 blank keys; 0 type mismatch; 0 placeholder mismatch; 0 exact-English matches.
+
+4. PHÁT HIỆN CÒN TỒN TẠI NGOÀI PHẠM VI SỬA NHÃN
+- npm run config:audit: 10/11 kiểm tra đạt; 1 kiểm tra không đạt do thiếu mobile lockfile cần cho cài đặt native có thể tái lập.
+- Đây là vấn đề đóng gói/phụ thuộc native đã tồn tại trong bộ mã nguồn, không phải lỗi do đổi “Nhà trọ”. Không tự tạo lockfile vì cần xác định chính xác quy trình cài đặt và phiên bản phụ thuộc Expo/React Native.
+
+5. GIỚI HẠN
+- Đã chạy kiểm thử tự động bằng Node.js 22.16.0 trong môi trường này.
+- Chưa build IPA/AAB, chưa chạy ứng dụng trực tiếp trên iPhone/Android, chưa chạy EAS Build/Expo Doctor.
+- Chưa có Sharp nên 4 bài kiểm tra ảnh bị skip.
+- Chưa thực hiện pentest, load test production hoặc xác minh pháp lý.
+- Kiểm tra cấu trúc đủ 260 nhãn không đồng nghĩa đã có hiệu đính ngôn ngữ độc lập bởi người bản ngữ.
+
+KẾT LUẬN
+Lỗi tên hiển thị “Phòng trọ” đã được sửa thành “Nhà trọ” nhất quán trong nguồn danh mục và bộ nhãn tiếng Việt. Kiểm thử riêng danh mục đạt 6/6; toàn bộ đạt 139 PASS, 0 FAIL, 4 SKIP. Báo cáo nêu rõ một lỗi audit cấu hình riêng: thiếu mobile lockfile. Chưa đủ căn cứ kết luận bản phát hành production hoặc build native đã sẵn sàng.

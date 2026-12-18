@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="StayTrip — ONE WORLD. EVERY PLACE TO LIVE.">
+  <title>StayTrip — ONE WORLD. EVERY PLACE TO LIVE.</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="StayTrip"><span class="brand-mark">G</span><span>StayTrip<small data-i18n="brandTagline">One world. Every place to live.</small></span></a>
+    <nav class="top-actions"><label class="language-label"><span class="sr-only" data-i18n="languageLabel">Ngôn ngữ</span><select id="language" aria-label="Language" data-i18n-aria="languageLabel"></select></label><button id="accountButton" class="button button-quiet" data-i18n="login">Đăng nhập</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow" data-i18n="eyebrow">KHÁM PHÁ NƠI CHỐN TRÊN TOÀN THẾ GIỚI</p><h1 data-i18n="heroTitle">Tìm nơi phù hợp<br><em>để sống và lưu trú.</em></h1><p class="hero-sub" data-i18n="heroSub">Tìm nhà, căn hộ, phòng ở, đất và nơi lưu trú trong một trải nghiệm đơn giản.</p></div>
+      <div class="search-panel">
+        <div class="search-main"><label for="searchInput" data-i18n="searchLabel">Bạn muốn tìm ở đâu?</label><input id="searchInput" type="search" placeholder="Thành phố, khu vực hoặc từ khóa" data-i18n-placeholder="searchPlaceholder"><button id="searchButton" class="button button-primary" data-i18n="search">Tìm kiếm</button><button id="searchNearbyButton" class="button button-outline" type="button" data-i18n="searchNearby">Tìm quanh đây</button></div>
+        <div class="search-filters"><label><span data-i18n="country">Quốc gia</span><input id="countryFilter" maxlength="2" placeholder="VN"></label><label><span data-i18n="type">Loại nơi ở</span><select id="typeFilter"><option value="" data-i18n="allTypes">Tất cả</option></select></label><label><span data-i18n="purpose">Nhu cầu</span><select id="dealFilter"><option value="" data-i18n="allDeals">Tất cả</option><option value="sale" data-i18n="dealSale">Mua</option><option value="long_rent" data-i18n="dealLong">Thuê dài hạn</option><option value="short_rent" data-i18n="dealShort">Thuê ngắn hạn</option><option value="weekly" data-i18n="dealWeekly">Theo tuần</option><option value="monthly" data-i18n="dealMonthly">Theo tháng</option></select></label><label><span data-i18n="minPriceLabel">Giá tối thiểu</span><input id="minPriceFilter" type="number" min="0" step="any" placeholder="0"></label><label><span data-i18n="maxPriceLabel">Giá tối đa</span><input id="maxPriceFilter" type="number" min="0" step="any" placeholder="No limit" data-i18n-placeholder="unlimitedPrice"></label><label><span data-i18n="currencyFilterLabel">Mã tiền tệ cho bộ lọc giá</span><input id="currencyFilter" maxlength="3" placeholder="USD / VND"></label></div>
+        <div class="search-tools"><label><span data-i18n="sortLabel">Sắp xếp</span><select id="sortFilter"><option value="newest" data-i18n="sortNewest">Mới nhất</option><option value="priceAsc" data-i18n="sortPriceAsc">Giá thấp đến cao</option><option value="priceDesc" data-i18n="sortPriceDesc">Giá cao đến thấp</option></select></label><button id="saveSearchButton" class="button button-outline" type="button" data-i18n="saveSearch">Lưu tìm kiếm</button><button id="showSavedSearches" class="button button-quiet" type="button" data-i18n="savedSearches">Tìm kiếm đã lưu</button></div>
+      </div>
+      <div class="hero-foot"><span><i class="dot"></i><span data-i18n="demoNotice">Tin minh họa được đánh dấu rõ ràng; tin thật chỉ hiển thị sau kiểm duyệt.</span></span><span class="hero-count">GLOBAL · MULTILINGUAL · RESPONSIVE</span></div>
+    </section>
+
+    <section class="category-section" aria-label="Category navigation">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="type">Loại hình</p><h2 data-i18n="discover">KHÁM PHÁ</h2></div></div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+
+    <section class="content-section" id="resultsSection">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="discover">KHÁM PHÁ</p><h2 data-i18n="resultsTitle">Địa điểm đang được giới thiệu</h2><p class="muted" id="resultSummary" data-i18n="resultLoading">Đang tải dữ liệu…</p></div><button class="button button-outline" id="resetFilters" data-i18n="reset">Xóa bộ lọc</button></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="listingGrid" class="listing-grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden><div class="empty-icon">⌕</div><h3 data-i18n="emptyTitle">Chưa tìm thấy tin phù hợp</h3><p data-i18n="emptyText">Hãy thử thay đổi từ khóa hoặc bộ lọc.</p></div>
+    </section>
+
+    <section class="how-section"><div><p class="eyebrow" data-i18n="simple">ĐƠN GIẢN VÀ MINH BẠCH</p><h2 data-i18n="howTitle">Tìm kiếm rõ ràng.<br>Thông tin có trách nhiệm.</h2></div><div class="principles"><article><span>01</span><h3 data-i18n="principle1Title">Tin đăng có trạng thái</h3><p data-i18n="principle1Text">Tin mới gửi sẽ chờ kiểm duyệt trước khi xuất hiện công khai.</p></article><article><span>02</span><h3 data-i18n="principle2Title">Không đánh đồng xác minh</h3><p data-i18n="principle2Text">Tài khoản, danh tính và quyền đăng tin là các mức kiểm tra khác nhau.</p></article><article><span>03</span><h3 data-i18n="principle3Title">Mở quốc gia có điều kiện</h3><p data-i18n="principle3Text">Chỉ bật đăng tin tại quốc gia sau khi có hồ sơ rà soát pháp lý còn hiệu lực.</p></article></div></section>
+
+    <section class="account-section" id="accountSection">
+      <div class="account-intro"><p class="eyebrow" data-i18n="yourSpace">KHÔNG GIAN CỦA BẠN</p><h2 data-i18n="accountTitle">Đăng nhập để quản lý tin đăng</h2><p class="muted" data-i18n="accountText">Tạo tài khoản để gửi tin và yêu cầu quản trị viên kiểm tra thủ công danh tính hoặc quyền đăng tin. Đây không phải xác minh của cơ quan nhà nước.</p><div id="signedInPanel" class="signed-in-panel" hidden></div></div>
+      <div class="account-card" id="authCard"><div class="tabs"><button class="tab active" data-tab="login" data-i18n="login">Đăng nhập</button><button class="tab" data-tab="register" data-i18n="register">Tạo tài khoản</button></div><form id="authForm"><label><span data-i18n="email">Email</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label><label id="nameField" hidden><span data-i18n="displayName">Tên hiển thị</span><input name="displayName" autocomplete="name" minlength="2" maxlength="70"></label><label><span data-i18n="password">Mật khẩu</span><input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required><small data-i18n="passwordHint">Ít nhất 12 ký tự.</small></label><button class="button button-primary button-wide" type="submit" id="authSubmit" data-i18n="login">Đăng nhập</button><p class="form-message" id="authMessage" role="status"></p></form><div class="auth-tools"><button class="button button-secondary" type="button" id="verifyEmail" data-i18n="verifyEmailAction">Nhập mã xác minh</button><button class="button button-secondary" type="button" id="resendVerification" data-i18n="resendVerificationAction">Gửi lại mã xác minh</button><button class="button button-secondary" type="button" id="forgotPassword" data-i18n="forgotPasswordAction">Quên mật khẩu?</button></div></div>
+      <article class="admin-card verification-panel" id="myVerificationPanel" hidden>
+        <h3 data-i18n="verificationTitle">Xác minh hồ sơ và quyền đăng tin</h3>
+        <p class="muted" data-i18n="verificationIntro">Email đã xác minh là bước riêng. Không tải ảnh giấy tờ lên bản thử nghiệm này hoặc nhập số giấy tờ đầy đủ. Quản trị viên sẽ kiểm tra bằng chứng qua quy trình bảo mật trước khi cấp trạng thái xác minh.</p>
+        <form id="verificationForm" class="country-form">
+          <label><span data-i18n="verificationType">Loại xác minh</span><select name="verificationType" required><option value="identity" data-i18n="verificationIdentity">Danh tính người đăng</option><option value="ownership" data-i18n="verificationOwnership">Quyền sở hữu / quyền cho thuê</option><option value="agent_authorization" data-i18n="verificationAgent">Quyền môi giới / đại diện</option></select></label>
+          <label id="verificationListingField"><span data-i18n="listingLabel">Tin đăng</span><select name="listingId"></select></label>
+          <label><span data-i18n="documentType">Loại giấy tờ</span><select name="documentType" required><option value="national_id" data-i18n="nationalId">CCCD / giấy tờ định danh</option><option value="passport" data-i18n="passport">Hộ chiếu</option></select></label>
+          <label><span data-i18n="verificationNote">Ghi chú không chứa dữ liệu nhạy cảm</span><textarea name="note" maxlength="500" placeholder=""></textarea></label>
+          <button class="button button-primary" type="submit" data-i18n="sendVerification">Gửi yêu cầu xác minh</button>
+          <p id="verificationMessage" class="form-message" role="status"></p>
+        </form>
+        <div id="myVerificationHistory"></div>
+        <section class="privacy-center" id="privacyCenter">
+          <h3 data-i18n="privacyTitle">Quyền riêng tư và dữ liệu cá nhân</h3>
+          <p class="muted" data-i18n="privacyIntro">Bạn có thể tải bản sao dữ liệu hoặc yêu cầu xóa tài khoản. Yêu cầu xóa có thời gian chờ 30 ngày và có thể được hủy trong thời gian này.</p>
+          <p id="privacyStatus" class="form-message" role="status" data-i18n="privacyLoading">Đang tải chính sách lưu giữ dữ liệu…</p>
+          <div class="privacy-actions">
+            <button class="button button-secondary" type="button" id="exportMyData" data-i18n="exportData">Tải dữ liệu cá nhân</button>
+            <button class="button button-secondary" type="button" id="requestAccountDeletion" data-i18n="requestDeletion">Yêu cầu xóa tài khoản</button>
+            <button class="button button-outline" type="button" id="cancelAccountDeletion" data-i18n="cancelDeletion" hidden>Hủy yêu cầu xóa</button>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <section class="post-section" id="postSection"><div class="post-heading"><div><p class="eyebrow" data-i18n="postEyebrow">DÀNH CHO CHỦ NHÀ VÀ ĐỐI TÁC</p><h2 data-i18n="postTitle">Đăng một tin mới</h2><p class="muted" data-i18n="postText">Chỉ gửi tin khi bạn có quyền đăng hợp pháp. Tin sẽ được kiểm duyệt trước khi công khai.</p></div><span class="lock-mark">⌑</span></div><form id="listingForm" class="listing-form">
+      <label class="field-wide"><span data-i18n="listingTitle">Tiêu đề tin</span><input name="title" required minlength="5" maxlength="120" placeholder="" data-i18n-placeholder="listingTitle"></label>
+      <label><span data-i18n="listingType">Loại hình</span><select name="type" required></select></label>
+      <label><span data-i18n="dealType">Hình thức</span><select name="deal" required><option value="sale" data-i18n="dealSale">Mua bán</option><option value="long_rent" data-i18n="dealLong">Thuê dài hạn</option><option value="short_rent" data-i18n="dealShort">Thuê ngắn hạn</option><option value="weekly" data-i18n="dealWeekly">Theo tuần</option><option value="monthly" data-i18n="dealMonthly">Theo tháng</option></select></label>
+      <label><span data-i18n="price">Giá</span><input name="price" type="number" min="1" step="any" required></label>
+      <label><span data-i18n="currency">Mã tiền tệ</span><input name="currency" value="VND" minlength="3" maxlength="3" required></label>
+      <label><span data-i18n="countryCode">Mã quốc gia (ISO 2 chữ)</span><input name="countryCode" maxlength="2" placeholder="VN" required></label>
+      <label><span data-i18n="countryName">Tên quốc gia</span><input name="countryName" maxlength="80" required data-i18n-placeholder="countryName"></label>
+      <label><span data-i18n="city">Thành phố</span><input name="city" maxlength="80" required></label>
+      <label><span data-i18n="area">Khu vực (không bắt buộc)</span><input name="area" maxlength="100"></label>
+      <label><span data-i18n="bedrooms">Số phòng ngủ</span><input name="bedrooms" type="number" min="0" max="30" value="0"></label>
+      <label><span data-i18n="areaSqm">Diện tích (m²)</span><input name="areaSqm" type="number" min="0" step="any" value="0"></label>
+      <div class="field-wide map-picker-field"><span class="map-picker-label"><span data-i18n="mapPickerTitle">Vị trí bất động sản</span> · <span data-i18n="mapTapHint">Chạm vào bản đồ để đặt ghim</span></span><div class="map-tools"><input id="listingAddressSearch" type="search" maxlength="180" placeholder="Tìm địa chỉ hoặc địa điểm" data-i18n-placeholder="searchAddress" aria-label="Find address" data-i18n-aria="searchAddress"><button id="searchListingAddress" class="button button-outline" type="button" data-i18n="searchAddress">Tìm địa chỉ</button><button id="useListingGps" class="button button-outline" type="button" data-i18n="useMyLocation">Dùng vị trí hiện tại</button></div><div id="listingMapPicker" class="listing-map-picker" role="application" aria-label="Bản đồ chọn vị trí tin đăng" data-i18n-aria="mapPickerTitle"></div><p id="listingMapSelection" class="muted" aria-live="polite" data-i18n="mapPickerNoSelection">Chưa chọn vị trí.</p><input name="latitude" type="hidden"><input name="longitude" type="hidden"></div>
+      <label class="field-wide"><span data-i18n="chooseImages">Chọn ảnh bất động sản</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      <label><span data-i18n="originalLanguage">Ngôn ngữ nội dung gốc</span><select name="originalLanguage"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="de">Deutsch</option></select></label>
+      <label class="field-wide"><span data-i18n="description">Mô tả</span><textarea name="description" rows="4" minlength="20" maxlength="3000" required></textarea></label>
+      <div class="field-wide form-foot"><p data-i18n="legalGate">Mặc định mọi quốc gia đều đóng đăng tin cho đến khi quản trị viên lưu hồ sơ rà soát pháp lý hợp lệ. Không nhập dữ liệu cá nhân nhạy cảm vào mô tả.</p><button class="button button-primary" type="submit" data-i18n="submitListing">Gửi tin chờ duyệt</button></div><p id="listingMessage" class="form-message field-wide" role="status"></p>
+    </form></section>
+
+    <section class="admin-section" id="adminSection" hidden><div class="section-heading"><div><p class="eyebrow">ADMIN</p><h2 data-i18n="adminTitle">Bảng quản trị</h2><p class="muted" data-i18n="adminText">Chỉ quản trị viên được cấu hình quốc gia và kiểm duyệt nội dung.</p></div></div><div class="admin-grid"><article class="admin-card"><h3 data-i18n="adminSecurityTitle">Bảo vệ tài khoản quản trị</h3><p id="admin2faStatus" class="muted" data-i18n="admin2faChecking">Đang kiểm tra trạng thái xác thực hai lớp…</p><button class="button button-primary" id="admin2faSetup" type="button" data-i18n="admin2faSetup">Thiết lập xác thực hai lớp</button></article><article class="admin-card"><h3 data-i18n="pendingListings">Tin chờ duyệt</h3><div id="adminListings"></div></article><article class="admin-card"><h3 data-i18n="adminPrivacyDeletionTitle">Yêu cầu xóa dữ liệu cá nhân</h3><p class="muted" data-i18n="adminPrivacyDeletionNote">Chỉ hoàn tất sau thời hạn chờ 30 ngày và xác nhận 2FA mới.</p><div id="adminPrivacyDeletions"></div></article><article class="admin-card"><h3 data-i18n="adminVerificationTitle">Yêu cầu xác minh danh tính và quyền đăng tin</h3><p class="muted" data-i18n="adminVerificationNote">Chỉ duyệt khi đã kiểm tra bằng chứng phù hợp qua quy trình bảo mật. Không xác minh chỉ dựa trên lời khai.</p><div id="adminVerifications"></div></article><article class="admin-card"><h3 data-i18n="countryPolicies">Hồ sơ quốc gia</h3><form id="countryForm" class="country-form"><input name="countryCode" placeholder="VN" maxlength="2" required><input name="countryName" required data-i18n-placeholder="countryName"><input name="reviewer" data-i18n-placeholder="displayName"><input name="sourceUrl" type="url" placeholder="https://"><input name="reviewedAt" type="date"><input name="expiresAt" type="date"><input name="policyVersion" placeholder="policy-v1"><textarea name="note" data-i18n-placeholder="verificationNote"></textarea><label class="checkline"><input name="enabled" type="checkbox"> <span data-i18n="enableCountry">Cho phép đăng tin sau rà soát</span></label><button class="button button-primary" type="submit" data-i18n="savePolicy">Lưu hồ sơ</button></form><div id="countryList"></div></article><article class="admin-card"><h3 data-i18n="openReports">Báo cáo đang mở</h3><div id="adminReports"></div></article><article class="admin-card"><h3 data-i18n="adminConversationReportsTitle">Báo cáo quấy rối trong tin nhắn</h3><p class="muted" data-i18n="adminConversationReportsNote">Chỉ quản trị viên được xem báo cáo; xử lý theo bằng chứng và quy định áp dụng.</p><div id="adminConversationReports"></div></article><article class="admin-card"><h3 data-i18n="adminReputationPendingTitle">Đánh giá uy tín chờ duyệt</h3><p class="muted" data-i18n="adminReputationPendingNote">Chỉ hiển thị công khai sau khi quản trị viên kiểm duyệt.</p><div id="adminReputationReviews"></div></article><article class="admin-card"><h3 data-i18n="adminReviewReportsTitle">Báo cáo đánh giá</h3><div id="adminReputationReviewReports"></div></article><article class="admin-card"><h3 data-i18n="adminModerationFlagsTitle">Tin có dấu hiệu cần kiểm tra</h3><p class="muted" data-i18n="adminModerationFlagsNote">Cờ tự động chỉ là tín hiệu hỗ trợ; quản trị viên cần tự xác minh trước khi quyết định.</p><div id="adminModerationFlags"></div></article><article class="admin-card"><h3 data-i18n="adminPromotionsTitle">Yêu cầu quảng bá / thanh toán</h3><p class="muted" data-i18n="adminPromotionsNote">Chỉ xác nhận đã nhận tiền sau khi kiểm tra giao dịch thực tế.</p><div id="adminPromotions"></div></article></div></section>
+  </main>
+  <footer class="footer"><div class="brand footer-brand"><span class="brand-mark">G</span><span>StayTrip<small data-i18n="brandTagline">One world. Every place to live.</small></span></div><p data-i18n="footerText">MVP thử nghiệm. Thông tin cần được kiểm tra độc lập trước mọi quyết định hoặc giao dịch.</p><p>© <span id="year"></span> StayTrip</p></footer>
+  <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close" data-i18n-aria="close">×</button><div id="detailContent"></div></dialog>
+</body>
+</html>

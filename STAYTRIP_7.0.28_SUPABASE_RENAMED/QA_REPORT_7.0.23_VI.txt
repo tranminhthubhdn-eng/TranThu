@@ -1,0 +1,28 @@
+GLOBAL HOME 7.0.23 — BÁO CÁO RÀ SOÁT MÃ NGUỒN
+
+Phạm vi
+- Giữ nguyên các chức năng và luồng hiện có của 7.0.22.
+- Không thêm chức năng sản phẩm mới.
+- Đồng bộ phiên bản, chỉnh hướng dẫn cấu hình môi trường và bổ sung danh sách kiểm tra trước phát hành.
+
+Thay đổi
+1. Đồng bộ 7.0.23 ở package.json, package-lock.json, server health, mobile/package.json, mobile/app.json, README và các kiểm thử đang kiểm tra phiên bản.
+2. Cập nhật .env.example để dùng đúng tên biến mà server.js đọc: PUBLIC_ORIGIN, ADMIN_EMAIL, ADMIN_PASSWORD, SESSION_SECRET, EMAIL_WEBHOOK_SECRET; giữ PUBLIC_DOMAIN cho Caddy.
+3. Bổ sung docs/SECURITY_PENTEST_SCOPE_VI.md và docs/LEGAL_REVIEW_MATRIX_VI.md. Đây là kế hoạch rà soát, không phải chứng nhận.
+4. Không thay đổi chức năng đăng tin, tìm kiếm, bản đồ, nhắn tin, đặt chỗ, xác minh, thanh toán, thông báo hay giao diện.
+
+Kết quả kiểm thử
+- Node.js: v22.16.0.
+- npm test: 133 passed, 0 failed.
+- Localization audit: 26 ngôn ngữ được bật; 26/26 đầy đủ; 0 fallback tiếng Anh; 0 key thiếu; 0 sai kiểu; 0 sai placeholder.
+- JavaScript syntax checks: passed cho server.js, public/app.js, public/i18n.js, mobile/App.js và scripts/backup-db.js.
+- Config audit: chưa đạt hoàn toàn do thiếu mobile/package-lock.json.
+
+Giới hạn chưa giải quyết
+- Không tạo giả mobile/package-lock.json: npm cần truy cập registry để phân giải cây phụ thuộc Expo. Lần thử offline bị từ chối vì cache không có metadata Expo.
+- npm ci không thể hoàn tất trong môi trường kiểm tra hiện tại. Bộ test đã chạy thành công khi sharp 0.34.1 có sẵn trong môi trường Node.js.
+- Chưa build iOS/Android, chưa kiểm thử trên thiết bị thật, chưa deploy máy chủ, chưa kiểm thử xâm nhập, chưa có chuyên gia bản ngữ rà soát và chưa có ý kiến pháp lý theo quốc gia.
+- Không xác nhận hệ thống sẵn sàng cho giao dịch thật hoặc phát hành công khai.
+
+Kết luận
+Bản 7.0.23 là bản bảo trì mã nguồn, giữ nguyên chức năng hiện có. Trước khi phát hành native hoặc production, cần tạo mobile lockfile, cài dependencies sạch, chạy lại toàn bộ kiểm thử trong môi trường chuẩn, build và QA trên thiết bị, sau đó hoàn tất rà soát bảo mật/pháp lý độc lập.

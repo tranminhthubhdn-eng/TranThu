@@ -1,0 +1,34 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO TÍCH HỢP 10 ẢNH DANH MỤC
+Ngày: 14/12/2026
+Phiên bản: Giữ nguyên 7.0.26
+
+1. PHÁT HIỆN TRƯỚC KHI SỬA
+- ZIP đầu vào đã có đủ 10 ảnh Cat_01 đến Cat_10 trong public/category-assets.
+- public/categories.js đã khai báo đường dẫn ảnh tương ứng cho cả 10 danh mục.
+- Tuy nhiên giao diện Web chưa có khu vực hiển thị thẻ ảnh danh mục; các ảnh mới chỉ được lưu và kiểm tra đường dẫn.
+
+2. ĐÃ TÍCH HỢP
+- Web: thêm khu vực điều hướng 10 danh mục trên trang chủ, mỗi thẻ hiển thị ảnh tương ứng và nhãn theo ngôn ngữ đang chọn.
+- Khi chạm/chọn một thẻ danh mục trên Web, bộ lọc được đặt theo đúng mã danh mục và tải danh sách tương ứng.
+- iOS/Android: bổ sung ảnh thu nhỏ tương ứng vào các lựa chọn danh mục trong màn hình tìm kiếm và đăng tin; ảnh tải từ API base URL đã cấu hình HTTPS.
+- Dùng lại CATEGORIES và categoryLabel hiện có; không tạo bộ ảnh hoặc bộ nhãn trùng lặp.
+- Giữ nguyên 10 danh mục, mã định danh kỹ thuật, 26 ngôn ngữ, API và phiên bản 7.0.26.
+- Không thay đổi nội dung ảnh gốc.
+
+3. KIỂM THỬ
+- node --check public/app.js: PASS.
+- node --check mobile/App.js: PASS.
+- node --check public/categories.js: PASS.
+- npm test: 144 tests; 140 PASS; 0 FAIL; 4 SKIP.
+- Kiểm thử mới xác nhận khu vực ảnh danh mục Web, đường dẫn ảnh và ảnh trong bộ chọn danh mục mobile.
+- Kiểm thử danh mục xác nhận đủ 10 URL ảnh trả HTTP 200 với MIME image/png.
+- 4 SKIP vẫn là kiểm thử pipeline ảnh cần thư viện Sharp thật; không phải lỗi của 10 ảnh danh mục tĩnh.
+
+4. GIỚI HẠN
+- Đây là kiểm thử mã nguồn và API cục bộ; chưa chạy trực tiếp trên iPhone/Android.
+- Chưa tạo IPA/AAB, chưa chạy EAS Build/Expo Doctor.
+- Trên mobile, ảnh thu nhỏ chỉ hiện khi API base URL HTTPS được cấu hình hợp lệ và máy có kết nối tới máy chủ.
+- Chưa thực hiện kiểm thử tải production hoặc pentest độc lập.
+
+KẾT LUẬN
+10 ảnh danh mục đã được đưa từ trạng thái chỉ có tệp và đường dẫn sang hiển thị thực tế trong khu vực danh mục trang chủ Web và bộ chọn danh mục iOS/Android. Bộ kiểm thử hiện tại đạt 140 PASS, 0 FAIL, 4 SKIP. Đây chưa phải xác nhận build hoặc phát hành production.

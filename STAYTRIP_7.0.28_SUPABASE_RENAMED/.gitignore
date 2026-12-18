@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+mobile/.env
+mobile/.env.*
+!mobile/.env.example
+node_modules/
+mobile/node_modules/
+.expo/
+dist/
+build/
+*.log
+.DS_Store

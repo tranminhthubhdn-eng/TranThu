@@ -1,0 +1,22 @@
+GLOBAL HOME 7.0.26 — BÁO CÁO DỌN DẸP ẢNH DANH MỤC VÀ ZIP
+Ngày: 14/12/2026
+
+1. ẢNH DANH MỤC
+- Chuẩn hóa public/category-assets/Cat_01.png.png ... Cat_10.png.png thành Cat_01.png ... Cat_10.png.
+- Cập nhật public/categories.js để trỏ tới /category-assets/Cat_XX.png.
+- Web và mobile dùng chung CATEGORIES; mobile ghép API base URL với category.image nên cùng dùng đường dẫn mới.
+- Giữ nguyên ảnh PNG gốc, không chuyển đổi nội dung ảnh.
+
+2. FILE TRÙNG
+- Giữ duy nhất 10 ảnh trong public/category-assets/ vì server phục vụ tệp tĩnh từ PUBLIC_DIR = public.
+- Xóa 10 bản sao cùng nội dung ở thư mục gốc dự án.
+
+3. METADATA MACOS
+- Loại bỏ toàn bộ thư mục __MACOSX/ và file ._* khỏi gói nguồn.
+
+4. MANIFEST
+- Tạo lại MANIFEST_SHA256.txt cho các tệp còn lại sau khi dọn dẹp.
+
+5. KIỂM THỬ
+- Đã chạy npm test (140 pass, 0 fail, 4 skipped) và kiểm tra HTTP GET/HEAD cho đủ 10 đường dẫn ảnh; cả 20 yêu cầu trả HTTP 200.
+- Không thay đổi API, dữ liệu danh mục, nhãn đa ngôn ngữ hoặc phiên bản ứng dụng.
