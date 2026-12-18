@@ -1,20 +1,23 @@
-name: Auto Unzip
+name: Move Files to Root
 on:
   workflow_dispatch:
 
 jobs:
-  unzip:
+  move-files:
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Move files to root
+      - name: Move project files and clean up
         run: |
-          rsync -a --ignore-existing STAYTRIP_7.0.28_*/ .
-          rm -rf STAYTRIP_7.0.28_* __MACOSX github
+          shopt -s dotglob
+          mv STAYTRIP_7.0.2*/* .
+          rm -rf STAYTRIP_7.0.2* __MACOSX github
+      - name: Commit changes
+        run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add .
-          git commit -m "Move project files to root"
+          git add -A
+          git commit -m "Bung toàn bộ file ra thư mục gốc"
           git push
